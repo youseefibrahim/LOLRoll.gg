@@ -1,0 +1,6 @@
+# ملف إعدادات Netlify
+
+[build]
+  # اترك هذا فارغًا لأن ملفاتك في المجلد الرئيسي
+  publish = "." 
+  functions = "netlify/functions"

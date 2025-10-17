@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منتقي البطل الذكي للعبة ليج أوف ليجيندز. احصل على توصيات أبطال مدعومة بالذكاء الاصطناعي، واعرف العدادات، وحلل إحصائيات اللاعبين لتحقيق الفوز.">
+    <link rel="canonical" href="https://pikagg.netlify.app/" />
+    <title>منتقي البطل الذكي - ليجيندز أوف ليجيند 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <div class="header">
+            <h1>منتقي البطل الذكي - ليجيندز أوف ليجيند 2025</h1>
+            <p>اختيار متقدم للأبطال مع العدادات والمفضلات والإحصائيات الحية</p>
+            <div class="ai-badge">مدعوم بالذكاء الاصطناعي المتقدم</div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <strong>إجمالي الأبطال:</strong> <span id="totalChampions">167+</span>
+            </div>
+            <div class="stat-item">
+                <strong>المفضلات:</strong> <span id="favoriteCount">0</span>
+            </div>
+            <div class="stat-item">
+                <strong>آخر اختيار:</strong> <span id="lastPick">لا شيء</span>
+            </div>
+        </div>
+
+        <!-- قسم إحصائيات اللاعبين -->
+        <div class="player-stats-section" id="playerStatsSection">
+            <div class="player-stats-container">
+                <div class="player-stats-header">
+                    <h2><i class="fas fa-chart-line"></i> إحصائيات اللاعب</h2>
+                    <p>أدخل اسم المستخدم الخاص بك في لعبة League of Legends للحصول على توصيات مخصصة</p>
+                </div>
+
+                <div class="player-input-section">
+                    <div class="input-group">
+                        <input type="text" id="playerNameInput" placeholder="أدخل اسم المستخدم الخاص بك" class="player-name-input">
+                        <select id="serverSelect" class="server-select">
+                            <option value="NA1">شمال أمريكا</option>
+                            <option value="EUW1">أوروبا الغربية</option>
+                            <option value="EUN1">أوروبا الشمالية والشرقية</option>
+                            <option value="KR">كوريا</option>
+                            <option value="BR1">البرازيل</option>
+                            <option value="LA1">أمريكا اللاتينية الشمالية</option>
+                            <option value="LA2">أمريكا اللاتينية الجنوبية</option>
+                            <option value="OC1">أوقيانوسيا</option>
+                            <option value="RU">روسيا</option>
+                            <option value="TR1">تركيا</option>
+                            <option value="JP1">اليابان</option>
+                        </select>
+                        <button id="fetchStatsBtn" class="fetch-stats-btn">
+                            <i class="fas fa-search"></i> جلب الإحصائيات
+                        </button>
+                    </div>
+                </div>
+
+                <div class="loading-spinner" id="playerStatsLoading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>جاري جلب بيانات اللاعب...</p>
+                </div>
+
+                <div class="player-stats-results" id="playerStatsResults" style="display: none;">
+                    <div class="player-info-card">
+                        <div class="player-avatar">
+                            <img id="playerIcon" src="" alt="أيقونة اللاعب">
+                            <div class="player-level" id="playerLevel">مستوى: --</div>
+                        </div>
+                        <div class="player-details">
+                            <h3 id="playerName">اسم اللاعب</h3>
+                            <p id="playerRank">الرتبة: --</p>
+                            <div class="player-rank-stats">
+                                <div class="rank-stat">
+                                    <span class="stat-label">النقاط:</span>
+                                    <span id="playerLP">--</span>
+                                </div>
+                                <div class="rank-stat">
+                                    <span class="stat-label">الفوز:</span>
+                                    <span id="playerWins">--</span>
+                                </div>
+                                <div class="rank-stat">
+                                    <span class="stat-label">الخسارة:</span>
+                                    <span id="playerLosses">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="player-champions-section">
+                        <h3>الأبطال الأكثر لعبًا</h3>
+                        <div class="player-champions-grid" id="playerChampionsGrid">
+                            <!-- سيتم إضافة بطولات اللاعب هنا -->
+                        </div>
+                    </div>
+
+                    <div class="player-recommendations">
+                        <h3>توصيات مخصصة لك</h3>
+                        <div class="recommendation-cards" id="recommendationCards">
+                            <!-- سيتم إضافة التوصيات هنا -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <input type="text" class="search-box" id="searchBox" placeholder="🔍 ابحث عن بطل...">
+        </div>
+
+        <div class="filter-sections">
+            <div class="filter-section">
+                <div class="filter-title">الدور</div>
+                <div class="role-buttons">
+                    <button class="role-btn" data-role="SUPPORT">الدعم</button>
+                    <button class="role-btn" data-role="ADC">الأسفل</button>
+                    <button class="role-btn" data-role="JUNGLE">الغابة</button>
+                    <button class="role-btn" data-role="TOP">الخط العلوي</button>
+                    <button class="role-btn" data-role="MID">الخط الأوسط</button>
+                    <button class="role-btn active" data-role="all">كل الأدوار</button>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">الصعوبة</div>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-difficulty="all">الكل</button>
+                    <button class="difficulty-btn" data-difficulty="1">سهل ★☆☆</button>
+                    <button class="difficulty-btn" data-difficulty="2">متوسط ★★☆</button>
+                    <button class="difficulty-btn" data-difficulty="3">صعب ★★★</button>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">أسلوب اللعب</div>
+                <div class="playstyle-buttons">
+                    <button class="playstyle-btn active" data-playstyle="all">الكل</button>
+                    <button class="playstyle-btn" data-playstyle="ASSASSIN">قاتل</button>
+                    <button class="playstyle-btn" data-playstyle="MAGE">ساحر</button>
+                    <button class="playstyle-btn" data-playstyle="TANK">دبابة</button>
+                    <button class="playstyle-btn" data-playstyle="FIGHTER">مقاتل</button>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">⭐ التقييم (أكتوبر 2025)</div>
+                <div class="tier-buttons">
+                    <button class="tier-btn active" data-tier="all">الكل</button>
+                    <button class="tier-btn tier-s" data-tier="S">مستوى S</button>
+                    <button class="tier-btn tier-a" data-tier="A">مستوى A</button>
+                    <button class="tier-btn tier-b" data-tier="B">مستوى B</button>
+                    <button class="tier-btn tier-c" data-tier="C">مستوى C</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-buttons">
+            <button class="feature-btn" id="showFavoritesBtn">
+                <i class="fas fa-star"></i> عرض المفضلات
+            </button>
+            <button class="feature-btn" id="showHistoryBtn">
+                <i class="fas fa-history"></i> سجل الاختيارات
+            </button>
+            <button class="feature-btn" id="showCompareBtn">
+                <i class="fas fa-exchange-alt"></i> مقارنة الأبطال
+            </button>
+            <button class="feature-btn" id="clearFiltersBtn">
+                <i class="fas fa-filter"></i> مسح الفلاتر
+            </button>
+        </div>
+
+        <div class="champion-count" id="championCount">جاري تحميل الأبطال...</div>
+
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>الذكاء الاصطناعي يحلل الأبطال...</p>
+        </div>
+
+        <!-- Roulette Wheel -->
+        <div id="rouletteContainer" style="display: none; text-align: center; margin: 40px auto;">
+            <canvas id="rouletteWheel" width="500" height="500"></canvas>
+            <div id="wheelPointer" style="position: relative; top: -260px; left: 50%; transform: translateX(-50%); font-size: 3em; color: var(--danger); text-shadow: 0 0 10px rgba(255,107,107,0.8);">
+                ▼
+            </div>
+        </div>
+
+        <div class="control-section">
+            <button id="startBtn">
+                <i class="fas fa-robot"></i> بدء المنتقي الذكي
+            </button>
+        </div>
+
+        <div class="result-section" id="resultSection">
+            <h2>🎯 البطل المختار من الذكاء الاصطناعي</h2>
+            <div id="selectedChampion">...</div>
+            <div id="championImageContainer"></div>
+            <div class="champion-info">
+                الدور: <span class="champion-role" id="championRole"></span>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn favorite" id="favoriteBtn">
+                    <i class="fas fa-heart"></i> إضافة للمفضلة
+                </button>
+                <button class="action-btn compare" id="compareBtn">
+                    <i class="fas fa-exchange-alt"></i> مقارنة
+                </button>
+                <button class="action-btn share" id="shareBtn">
+                    <i class="fas fa-share"></i> مشاركة
+                </button>
+                <button class="action-btn" id="detailsBtn">
+                    <i class="fas fa-info-circle"></i> التفاصيل
+                </button>
+            </div>
+            
+            <div class="advanced-stats" id="advancedStats">
+                <!-- Advanced stats will be added here -->
+            </div>
+
+            <div class="ai-suggestion">
+                <div class="suggestion-title">
+                    <i class="fas fa-robot"></i> اقتراحات الذكاء الاصطناعي
+                </div>
+                <div id="aiSuggestion">جاري تحليل أسلوب اللعب الأمثل...</div>
+            </div>
+
+            <div class="counters-section" id="countersSection">
+                <!-- Counters data will be added here -->
+            </div>
+        </div>
+
+        <div class="history-section" id="historySection">
+            <div class="history-title">
+                <i class="fas fa-history"></i> سجل اختياراتك
+            </div>
+            <div class="history-grid" id="historyGrid">
+                <!-- History items will be added here -->
+            </div>
+        </div>
+
+        <div class="favorites-section" id="favoritesSection">
+            <div class="history-title">
+                <i class="fas fa-star"></i> أبطالك المفضلة
+            </div>
+            <div class="favorites-grid" id="favoritesGrid">
+                <!-- Favorite items will be added here -->
+            </div>
+        </div>
+
+        <div class="compare-section" id="compareSection">
+            <div class="history-title">
+                <i class="fas fa-exchange-alt"></i> مقارنة الأبطال
+            </div>
+            <div class="compare-grid" id="compareGrid">
+                <!-- Compare items will be added here -->
+            </div>
+        </div>
+
+        <div class="champions-grid" id="championsGrid">
+            <!-- Champions will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Champion Details Modal -->
+    <div class="modal" id="championModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2 id="modalChampionName">تفاصيل البطل</h2>
+            <div class="champion-details" id="modalChampionDetails">
+                <!-- Champion details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="about.html" target="_blank">من نحن</a>
+            <a href="privacy.html" target="_blank">سياسة الخصوصية</a>
+            <a href="contact.html" target="_blank">اتصل بنا</a>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2024 منتقي البطل الذكي. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script src="app-data.js"></script>
+    <script>
+        // The data objects will be defined after the main 'champions' array.
+        let selectedRole = 'all';
+        let selectedDifficulty = 'all';
+        let selectedPlaystyle = 'all';
+        let selectedTier = 'all';
+        let isSpinning = false;
+        let searchTerm = '';
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        let pickHistory = JSON.parse(localStorage.getItem('pickHistory')) || [];
+        let currentChampion = null;
+        let isDarkTheme = true;
+
+        // Display champions in grid
+        function displayChampions() {
+            const grid = document.getElementById('championsGrid');
+            grid.innerHTML = '';
+            
+            let filteredChampions = champions.filter(champ => {
+                const roleMatch = selectedRole === 'all' || champ.role === selectedRole;
+                const difficultyMatch = selectedDifficulty === 'all' || champ.difficulty == selectedDifficulty;
+                const playstyleMatch = selectedPlaystyle === 'all' || champ.playstyle === selectedPlaystyle;
+                const searchMatch = !searchTerm || champ.name.toLowerCase().includes(searchTerm.toLowerCase());
+                const tierMatch = selectedTier === 'all' || getChampionTier(champ) === selectedTier;
+                
+                return roleMatch && difficultyMatch && playstyleMatch && searchMatch && tierMatch;
+            }); // Add lazy loading attribute
+            
+            if (filteredChampions.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--gray);">
+                        <i class="fas fa-search" style="font-size: 3em; margin-bottom: 20px;"></i>
+                        <h3>No champions found</h3>
+                        <p>Try changing your filters or search terms</p>
+                    </div>
+                `;
+            } else {
+                filteredChampions.forEach(champion => {
+                    const isFavorite = favorites.some(fav => fav.name === champion.name);
+                    const card = document.createElement('div');
+                    card.className = `champion-card ${isFavorite ? 'favorite' : ''}`;
+                    card.innerHTML = `
+                        <div class="favorite-star">${isFavorite ? '★' : '☆'}</div>
+                        <img data-src="${champion.image}" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="${champion.name}" class="lazy-load"
+                             onerror="this.onerror=null;this.src='https://via.placeholder.com/150/1a1a2e/ffffff?text=No+Image'">
+                        <div class="name">${champion.name}</div>
+                        <div class="role">${getRoleName(champion.role)}</div>
+                        <div class="difficulty">
+                            <span class="difficulty-stars">
+                                ${'★'.repeat(champion.difficulty)}${'☆'.repeat(3-champion.difficulty)}
+                            </span>
+                        </div>
+                        <div style="font-size: 10px; color: var(--gray); margin-top: 5px;">
+                            WR: ${champion.winRate}% | PR: ${champion.pickRate}%
+                        </div>
+                    `;
+                    
+                    card.addEventListener('click', () => {
+                        showSelectedChampion(champion, false);
+                        showAISuggestions(champion);
+                        showCounters(champion);
+                        document.getElementById('resultSection').classList.add('active');
+                        document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+                    });
+                    
+                    // Double click to favorite
+                    card.addEventListener('dblclick', () => {
+                        toggleFavorite(champion);
+                    });
+                    
+                    grid.appendChild(card);
+                });
+            }
+
+            updateChampionCount(filteredChampions.length);
+            setupLazyLoading();
+        }
+
+        // Setup Intersection Observer for lazy loading images
+        function setupLazyLoading() {
+            const lazyImages = document.querySelectorAll('img.lazy-load');
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy-load');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            lazyImages.forEach(img => imageObserver.observe(img));
+        }
+
+        // Update champion count display
+        function updateChampionCount(count) {
+            document.getElementById('championCount').textContent = 
+                `${count} champions available for selection`;
+        }
+
+        // Get role name
+        function getRoleName(role) {
+            const roles = {
+                'MID': 'Mid Lane',
+                'TOP': 'Top Lane', 
+                'JUNGLE': 'Jungle',
+                'ADC': 'Bottom Lane',
+                'SUPPORT': 'Support',
+                'MARKSMAN': 'Marksman'
+            };
+            return roles[role] || role;
+        }
+
+        // Advanced AI selection algorithm
+        function getAISelectedChampion(championList) {
+            if (championList.length === 0) return null;
+            
+            const weights = championList.map(champ => {
+                let weight = 1;
+                
+                // Enhanced weighting system
+                if (champ.winRate > 52) weight *= 1.8;
+                else if (champ.winRate > 50) weight *= 1.3;
+                else if (champ.winRate < 48) weight *= 0.7;
+                
+                // Prefer medium difficulty champions
+                if (champ.difficulty === 2) weight *= 1.2;
+                else if (champ.difficulty === 3) weight *= 0.8;
+                
+                // Balance popularity - avoid overpicked champions
+                if (champ.pickRate > 5 && champ.pickRate < 20) weight *= 1.1;
+                else if (champ.pickRate > 20) weight *= 0.9;
+                
+                // Consider ban rate
+                if (champ.banRate > 10) weight *= 0.7;
+                
+                // Favorites get a boost
+                if (favorites.some(fav => fav.name === champ.name)) weight *= 1.2;
+                
+                return { champion: champ, weight };
+            });
+            
+            // Weighted random selection
+            const totalWeight = weights.reduce((sum, w) => sum + w.weight, 0);
+            let random = Math.random() * totalWeight;
+            
+            for (const item of weights) {
+                random -= item.weight;
+                if (random <= 0) return item.champion;
+            }
+            
+            return championList[0];
+        }
+
+        // Show selected champion
+        function showSelectedChampion(champion, isSpinning) {
+            currentChampion = champion;
+            const selectedChampion = document.getElementById('selectedChampion');
+            const championImageContainer = document.getElementById('championImageContainer');
+            const championRole = document.getElementById('championRole');
+            
+            selectedChampion.textContent = champion.name;
+            championImageContainer.innerHTML = isSpinning 
+                ? `<img src="${champion.image}" alt="${champion.name}" class="champion-image spinning">`
+                : `<img src="${champion.image}" alt="${champion.name}" class="champion-image selected">`;
+            championRole.textContent = getRoleName(champion.role);
+            
+            // Update favorite button
+            const isFavorite = favorites.some(fav => fav.name === champion.name);
+            document.getElementById('favoriteBtn').innerHTML = isFavorite 
+                ? '<i class="fas fa-heart-broken"></i> Remove from Favorites' 
+                : '<i class="fas fa-heart"></i> Add to Favorites';
+            
+            // Show advanced stats
+            showAdvancedStats(champion);
+            
+            // Add to history
+            addToHistory(champion);
+        }
+
+        // Get champion tier based on win rate
+        function getChampionTier(champion) {
+            if (champion.tier) return champion.tier;
+            
+            // Auto-calculate tier based on win rate
+            if (champion.winRate >= 53) return 'S';
+            if (champion.winRate >= 51.5) return 'A';
+            if (champion.winRate >= 50) return 'B';
+            if (champion.winRate >= 48) return 'C';
+            return 'D';
+        }
+
+        // Get tier color
+        function getTierColor(tier) {
+            const colors = {
+                'S': '#ffd700',
+                'A': '#4d96ff',
+                'B': '#6bcf7f',
+                'C': '#ff9ff3',
+                'D': '#999'
+            };
+            return colors[tier] || '#999';
+        }
+
+        // Show advanced statistics
+        function showAdvancedStats(champion) {
+            const advancedStats = document.getElementById('advancedStats');
+            const winRateClass = champion.winRate >= 52 ? 'high' : champion.winRate >= 50 ? 'medium' : 'low';
+            const pickRateClass = champion.pickRate >= 10 ? 'high' : champion.pickRate >= 5 ? 'medium' : 'low';
+            const tier = getChampionTier(champion);
+            const tierColor = getTierColor(tier);
+            
+            advancedStats.innerHTML = `
+                <div class="stat-card">
+                    <div><i class="fas fa-crown"></i> Tier Rank</div>
+                    <div class="stat-value" style="color: ${tierColor}; font-size: 2em; font-weight: 900; text-shadow: 0 0 10px ${tierColor};">
+                        ${tier}
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div><i class="fas fa-trophy"></i> Win Rate</div>
+                    <div class="stat-value win-rate ${winRateClass}">${champion.winRate}%</div>
+                </div>
+                <div class="stat-card">
+                    <div><i class="fas fa-chart-line"></i> Pick Rate</div>
+                    <div class="stat-value win-rate ${pickRateClass}">${champion.pickRate}%</div>
+                </div>
+                <div class="stat-card">
+                    <div><i class="fas fa-star"></i> Difficulty</div>
+                    <div class="stat-value">
+                        ${'★'.repeat(champion.difficulty)}${'☆'.repeat(3-champion.difficulty)}
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div><i class="fas fa-gamepad"></i> Playstyle</div>
+                    <div class="stat-value">${getPlaystyleName(champion.playstyle)}</div>
+                </div>
+            `;
+        }
+
+        // Get playstyle name
+        function getPlaystyleName(playstyle) {
+            const playstyles = {
+                'ASSASSIN': 'Assassin',
+                'MAGE': 'Mage',
+                'TANK': 'Tank',
+                'FIGHTER': 'Fighter',
+                'MARKSMAN': 'Marksman'
+            };
+            return playstyles[playstyle] || playstyle;
+        }
+
+        // Show AI suggestions
+// تحويل اسم الآيتم لرابط الصورة
+function getItemImageUrl(itemName) {
+    const itemIds = {
+        // Season 2024 Items
+        "Luden's Companion": "6655", "Malignance": "6656", "Stormsurge": "6660", "Shadowflame": "4645",
+        "Profane Hydra": "6698", "Eclipse": "6695", "Opportunity": "6697", "Serylda's Grudge": "6694",
+        "Sundered Sky": "6632", "Stridebreaker": "6631", "Black Cleaver": "3071", "Spear of Shojin": "3161",
+        "Jak'Sho": "3121", "Hollow Radiance": "3068", "Unending Despair": "6667",
+        "Terminus": "3302", "Jak'Sho": "6665", "Radiant Virtue": "3107",
+        
+        // Core Items
+        "Sorcerer's Shoes": "3020", "Shadowflame": "4645", "Zhonya's Hourglass": "3157",
+        "Rabadon's Deathcap": "3089", "Void Staff": "3135", "Doran's Ring": "1056",
+        "Health Potion": "2003", "Ionian Boots": "3158", "Serylda's Grudge": "6694",
+        "Edge of Night": "3814", "Black Cleaver": "3071", "Guardian Angel": "3026",
+        "Long Sword": "1036", "Refillable Potion": "2031", "Trinity Force": "3078", "Youmuu's Ghostblade": "3142",
+        "Plated Steelcaps": "3047", "Sterak's Gage": "3053", "Death's Dance": "6333",
+        "Doran's Blade": "1055", "Kraken Slayer": "6672", "Berserker's Greaves": "3006",
+        "Phantom Dancer": "3046", "Infinity Edge": "3031", "Bloodthirster": "3072",
+        "Mortal Reminder": "3033", "Sunfire Aegis": "3068", "Mercury's Treads": "3111",
+        "Thornmail": "3075", "Spirit Visage": "3065", "Warmog's Armor": "3083",
+        "Randuin's Omen": "3143", "Doran's Shield": "1054", "Liandry's Torment": "6653",
+        "Rylai's Crystal Scepter": "3116", "Morellonomicon": "3165",
+        "Nashor's Tooth": "3115", "Lich Bane": "3100", "Cryptbloom": "6657",
+        "Umbral Glaive": "3179", "Maw of Malmortius": "3156",
+        "Runaan's Hurricane": "3085", "Lord Dominik's Regards": "3036",
+        "Blade of the Ruined King": "3153", "Immortal Shieldbow": "6673", "The Collector": "6676",
+        "Navori Quickblades": "6675", "Riftmaker": "4636",
+        "Ravenous Hydra": "3074", "Rod of Ages": "3027",
+        "Guinsoo's Rageblade": "3124", "Wit's End": "3091", "Titanic Hydra": "3748",
+        "Dark Seal": "1082", "Emberknife": "1039", "Hailblade": "1041",
+        "Tear of the Goddess": "3070", "Manamune": "3004", "Rapid Firecannon": "3094",
+        "Swiftness Boots": "3009", "Locket of the Iron Solari": "3190", "Mobility Boots": "3117",
+        "Zeke's Convergence": "3050", "Knight's Vow": "3109", "Redemption": "3107",
+        "Mikael's Blessing": "3222", "Relic Shield": "3858", "Moonstone Renewer": "6617",
+        "Staff of Flowing Water": "6616", "Ardent Censer": "3504", "Spellthief's Edge": "3850",
+        "Imperial Mandate": "4005", "Frozen Heart": "3110", "Steel Shoulderguards": "3854",
+        "Dead Man's Plate": "3742", "Force of Nature": "3066", "Essence Reaver": "3508",
+        "Shurelya's Battlesong": "2065"
+    };
+    const itemId = itemIds[itemName] || "1001";
+    return `https://ddragon.leagueoflegends.com/cdn/${LATEST_PATCH}/img/item/${itemId}.png`;
+}
+
+// تحويل اسم الرون لرابط الصورة
+function getRuneImageUrl(runeName) {
+    // المصدر: https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/
+    const baseUrl = 'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/';
+    const runeIds = {
+        // Precision
+        "Press the Attack": "styles/precision/presstheattack/presstheattack.png",
+        "Lethal Tempo": "styles/precision/lethaltempo/lethaltempo.png",
+        "Fleet Footwork": "styles/precision/fleetfootwork/fleetfootwork.png",
+        "Conqueror": "styles/precision/conqueror/conqueror.png",
+        // Domination
+        "Electrocute": "styles/domination/electrocute/electrocute.png", // Corrected path
+        "Dark Harvest": "styles/domination/darkharvest/darkharvest.png", // Corrected path
+        "Hail of Blades": "styles/domination/hailofblades/hailofblades.png", // Corrected path
+        "Predator": "styles/domination/predator/predator.png", // Corrected path
+        // Sorcery
+        "Summon Aery": "styles/sorcery/summonaery/summonaery.png", // Corrected path
+        "Arcane Comet": "styles/sorcery/arcanecomet/arcanecomet.png", // Corrected path
+        "Phase Rush": "styles/sorcery/phaserush/phaserush.png", // Corrected path
+        // Resolve
+        "Grasp of the Undying": "styles/resolve/graspoftheundying/graspoftheundying.png", // Corrected path
+        "Aftershock": "styles/resolve/aftershock/aftershock.png", // Corrected path
+        "Guardian": "styles/resolve/guardian/guardian.png", // Corrected path
+        // Inspiration
+        "Glacial Augment": "styles/inspiration/glacialaugment/glacialaugment.png", // Corrected path
+        "Unsealed Spellbook": "styles/inspiration/unsealedspellbook/unsealedspellbook.png", // Corrected path
+        "First Strike": "styles/inspiration/firststrike/firststrike.png" // Corrected path
+    };
+    const runePath = runeIds[runeName];
+    if (runePath) {
+        return `${baseUrl}${runePath}`;
+    }
+    // Fallback if not found
+    return `https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/7200_Electrocute.png`;
+}
+
+// Enhanced AI suggestions with combos
+function showAISuggestions(champion) {
+    const aiSuggestion = document.getElementById('aiSuggestion');
+    
+    const items = championItems[champion.name] || {
+        core: ["Recommended items not available"],
+        situational: ["Check in-game shop"],
+        starter: ["Doran's Item", "Health Potion"],
+        fullBuild: ["Standard build path"]
+    };
+    
+    const runes = championRunes[champion.name] || {
+        primary: "Standard",
+        keystone: "Appropriate Keystone", 
+        slots: ["Slot 1", "Slot 2", "Slot 3"],
+        secondary: "Secondary Tree",
+        secondarySlots: ["Slot 1", "Slot 2"],
+        shards: ["Shard 1", "Shard 2", "Shard 3"]
+    };
+    
+    // جلب الكومبات
+    const combos = championCombos[champion.name] || ["No combos available."];
+    
+    // بناء النص المعروض مع الكومبات والصور
+    aiSuggestion.innerHTML = `
+        <div style="margin-bottom: 25px;">
+            <strong style="color: var(--accent); font-size: 1.15em; display: block; margin-bottom: 12px;">🛠️ Recommended Build:</strong>
+            
+            <div style="margin-bottom: 15px;">
+                <strong style="color: var(--secondary);">Starter Items:</strong>
+                <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+                    ${items.starter.map(item => `
+                        <div style="text-align: center;">
+                            <img src="${getItemImageUrl(item)}" alt="${item}" 
+                                 style="width: 48px; height: 48px; border-radius: 8px; border: 2px solid var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.3);"
+                                 title="${item}">
+                            <div style="font-size: 0.75em; margin-top: 4px; max-width: 60px;">${item}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <strong style="color: var(--secondary);">Core Build:</strong>
+                <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+                    ${items.core.map(item => `
+                        <div style="text-align: center;">
+                            <img src="${getItemImageUrl(item)}" alt="${item}" 
+                                 style="width: 48px; height: 48px; border-radius: 8px; border: 2px solid var(--accent); box-shadow: 0 4px 10px rgba(0,0,0,0.3);"
+                                 title="${item}">
+                            <div style="font-size: 0.75em; margin-top: 4px; max-width: 60px;">${item}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <strong style="color: var(--secondary);">Full Build:</strong>
+                <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+                    ${items.fullBuild.map(item => `
+                        <div style="text-align: center;">
+                            <img src="${getItemImageUrl(item)}" alt="${item}" 
+                                 style="width: 48px; height: 48px; border-radius: 8px; border: 2px solid var(--secondary); box-shadow: 0 4px 10px rgba(0,0,0,0.3);"
+                                 title="${item}">
+                            <div style="font-size: 0.75em; margin-top: 4px; max-width: 60px;">${item}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            
+            <div>
+                <strong style="color: var(--secondary);">Situational Items:</strong>
+                <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+                    ${items.situational.map(item => `
+                        <div style="text-align: center;">
+                            <img src="${getItemImageUrl(item)}" alt="${item}" 
+                                 style="width: 48px; height: 48px; border-radius: 8px; border: 2px solid #ffd93d; box-shadow: 0 4px 10px rgba(0,0,0,0.3);"
+                                 title="${item}">
+                            <div style="font-size: 0.75em; margin-top: 4px; max-width: 60px;">${item}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+            <strong style="color: var(--accent); font-size: 1.15em; display: block; margin-bottom: 12px;">🔮 Runes Setup:</strong>
+            <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px;">
+                <div style="margin-bottom: 10px;">
+                    <strong style="color: var(--primary);">${runes.primary} Tree</strong>
+                    <div style="font-size: 1.1em; margin-top: 5px; color: var(--accent);">⚡ ${runes.keystone}</div>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <div style="font-size: 0.9em;">${runes.slots.join(" • ")}</div>
+                </div>
+                <div style="margin-bottom: 10px; margin-top: 15px;">
+                    <strong style="color: var(--primary);">${runes.secondary} Tree</strong>
+                    <div style="font-size: 0.9em; margin-top: 5px;">${runes.secondarySlots.join(" • ")}</div>
+                </div>
+                <div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <strong style="color: var(--secondary);">Stat Shards:</strong>
+                    <div style="font-size: 0.9em; margin-top: 5px;">${runes.shards.join(" / ")}</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <strong style="color: var(--accent); font-size: 1.15em; display: block; margin-bottom: 12px;">🎯 Champion Combos:</strong>
+            <div style="font-size: 1em; margin-top: 8px;">
+                ${combos.map(combo => `<div class="combo-item">${combo}</div>`).join('')}
+            </div>
+        </div>
+        
+        <div style="font-size: 0.85em; color: var(--gray); margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+            <i class="fas fa-lightbulb"></i> <strong>Pro Tip:</strong> ${getProTip(champion)}
+        </div>
+    `;
+}
+
+        // Get pro tip based on champion
+        function getProTip(champion) {
+            const tips = {
+                "Ahri": "Use Spirit Rush to reposition and dodge key abilities while chasing enemies.",
+                "Zed": "Save your Living Shadow for escaping after going in for kills.",
+                "Darius": "Stack your passive on multiple enemies in teamfights for maximum damage.",
+                "Jinx": "Switch between minigun and rocket launcher based on the situation.",
+                "Thresh": "Use Flay to interrupt dashes and channeled abilities.",
+                "Lee Sin": "Ward hop to escape or engage with more flexibility.",
+                "Yasuo": "Use Wind Wall to block key projectiles in teamfights.",
+                "Lux": "Use your E to zone enemies and control areas.",
+                "Master Yi": "Use Alpha Strike to dodge crucial abilities.",
+                "Garen": "Use your W to reduce incoming burst damage."
+            };
+            return tips[champion.name] || "Master your champion's combos and power spikes to dominate your lane.";
+        }
+
+        // Show counters information
+        function showCounters(champion) {
+            const countersSection = document.getElementById('countersSection');
+            const counters = championCounters[champion.name] || {
+                strongAgainst: ["Various matchups"],
+                weakAgainst: ["Various counters"],
+                goodWith: ["Various allies"],
+                counters: {
+                    hard: ["Strong counters"],
+                    medium: ["Medium counters"], 
+                    soft: ["Soft counters"]
+                },
+                synergies: {
+                    strong: ["Strong synergies"],
+                    medium: ["Medium synergies"],
+                    weak: ["Weak synergies"]
+                }
+            };
+            
+            countersSection.innerHTML = `
+                <div class="suggestion-title">
+                    <i class="fas fa-crosshairs"></i> Matchup Analysis
+                </div>
+                <div class="counters-grid">
+                    <div class="counter-category">
+                        <strong>✅ Strong Against</strong>
+                        <div class="counter-list">${counters.strongAgainst.join(", ")}</div>
+                    </div>
+                    <div class="counter-category">
+                        <strong>❌ Weak Against</strong>
+                        <div class="counter-list">${counters.weakAgainst.join(", ")}</div>
+                    </div>
+                    <div class="counter-category">
+                        <strong>🤝 Good With</strong>
+                        <div class="counter-list">${counters.goodWith.join(", ")}</div>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; font-size: 0.9em; color: var(--gray);">
+                    <strong>Counter Priority:</strong>
+                    <div style="margin-top: 8px;">
+                        <span style="color: var(--danger);">Hard: </span>${counters.counters.hard.join(", ")} |
+                        <span style="color: var(--accent);">Medium: </span>${counters.counters.medium.join(", ")} |
+                        <span style="color: var(--secondary);">Soft: </span>${counters.counters.soft.join(", ")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Add to pick history
+        function addToHistory(champion) {
+            // Remove if already exists
+            pickHistory = pickHistory.filter(item => item.name !== champion.name);
+            // Add to beginning
+            pickHistory.unshift(champion);
+            // Keep only last 10
+            if (pickHistory.length > 10) {
+                pickHistory = pickHistory.slice(0, 10);
+            }
+            // Save to localStorage
+            localStorage.setItem('pickHistory', JSON.stringify(pickHistory));
+            // Update UI
+            updateHistoryDisplay();
+            updateStatsBar();
+        }
+
+        // Update history display
+        function updateHistoryDisplay() {
+            const historyGrid = document.getElementById('historyGrid');
+            historyGrid.innerHTML = '';
+            
+            if (pickHistory.length === 0) {
+                historyGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 20px; color: var(--gray);">
+                        <i class="fas fa-history" style="font-size: 2em; margin-bottom: 10px;"></i>
+                        <p>No pick history yet</p>
+                    </div>
+                `;
+            } else {
+                pickHistory.forEach(champion => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    historyItem.innerHTML = `
+                        <img src="${champion.image}" alt="${champion.name}" 
+                             style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+                        <div style="margin-top: 5px; font-size: 10px;">${champion.name}</div>
+                    `;
+                    
+                    historyItem.addEventListener('click', () => {
+                        showSelectedChampion(champion, false);
+                        showAISuggestions(champion);
+                        showCounters(champion);
+                        document.getElementById('resultSection').classList.add('active');
+                        document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+                    });
+                    
+                    historyGrid.appendChild(historyItem);
+                });
+            }
+        }
+
+        // Update stats bar
+        function updateStatsBar() {
+            document.getElementById('totalChampions').textContent = champions.length;
+            document.getElementById('favoriteCount').textContent = favorites.length;
+            document.getElementById('lastPick').textContent = pickHistory[0]?.name || 'None';
+        }
+
+        // Toggle favorite
+        function toggleFavorite(champion = null) {
+            const champ = champion || currentChampion;
+            if (!champ) return;
+            
+            const index = favorites.findIndex(fav => fav.name === champ.name);
+            if (index > -1) {
+                favorites.splice(index, 1);
+                showNotification(`Removed ${champ.name} from favorites`);
+                if (document.getElementById('favoriteBtn')) {
+                    document.getElementById('favoriteBtn').innerHTML = '<i class="fas fa-heart"></i> Add to Favorites';
+                }
+            } else {
+                favorites.push(champ);
+                showNotification(`Added ${champ.name} to favorites`);
+                if (document.getElementById('favoriteBtn')) {
+                    document.getElementById('favoriteBtn').innerHTML = '<i class="fas fa-heart-broken"></i> Remove from Favorites';
+                }
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateStatsBar();
+            displayChampions();
+            updateFavoritesDisplay();
+        }
+
+        // Update favorites display
+        function updateFavoritesDisplay() {
+            const favoritesGrid = document.getElementById('favoritesGrid');
+            favoritesGrid.innerHTML = '';
+            
+            if (favorites.length === 0) {
+                favoritesGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 20px; color: var(--gray);">
+                        <i class="fas fa-star" style="font-size: 2em; margin-bottom: 10px;"></i>
+                        <p>No favorites yet</p>
+                    </div>
+                `;
+            } else {
+                favorites.forEach(champion => {
+                    const favoriteItem = document.createElement('div');
+                    favoriteItem.className = 'favorite-item';
+                    favoriteItem.innerHTML = `
+                        <img src="${champion.image}" alt="${champion.name}" 
+                             style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+                        <div style="margin-top: 5px; font-size: 10px;">${champion.name}</div>
+                    `;
+                    
+                    favoriteItem.addEventListener('click', () => {
+                        showSelectedChampion(champion, false);
+                        showAISuggestions(champion);
+                        showCounters(champion);
+                        document.getElementById('resultSection').classList.add('active');
+                        document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+                    });
+                    
+                    favoritesGrid.appendChild(favoriteItem);
+                });
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notification.classList.remove('success', 'error');
+
+            if (type === 'success') {
+                notification.style.background = 'var(--secondary)';
+            } else if (type === 'error') {
+                notification.style.background = 'var(--danger)';
+            }
+
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Roulette Wheel Variables
+        let wheelCanvas, wheelCtx;
+        let currentRotation = 0;
+        let targetRotation = 0;
+        let isWheelSpinning = false;
+        
+        // Audio Context for sound effects
+        let audioContext;
+        let spinSound;
+        let winSound;
+
+        // Initialize Audio Context
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Play spinning sound
+        function playSpinSound() {
+            initAudio();
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            // Create a ticking sound
+            oscillator.type = 'square';
+            oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        // Play win sound
+        function playWinSound() {
+            initAudio();
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+            oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+            oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        // Initialize Roulette Wheel
+        function initRouletteWheel(champions) {
+            wheelCanvas = document.getElementById('rouletteWheel');
+            if (!wheelCanvas) return;
+            
+            wheelCtx = wheelCanvas.getContext('2d');
+            drawRouletteWheel(champions, 0);
+        }
+
+        // Champion images cache
+        const championImageCache = {};
+
+        // Preload champion image
+        function preloadChampionImage(champion) {
+            if (championImageCache[champion.name]) {
+                return championImageCache[champion.name];
+            }
+            
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.src = champion.image;
+            championImageCache[champion.name] = img;
+            return img;
+        }
+
+        // Draw Roulette Wheel with Images
+        function drawRouletteWheel(champions, rotation) {
+            if (!wheelCtx || !wheelCanvas) return;
+            
+            const centerX = wheelCanvas.width / 2;
+            const centerY = wheelCanvas.height / 2;
+            const radius = 230;
+            
+            wheelCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+            
+            // Draw wheel segments
+            const segmentAngle = (2 * Math.PI) / champions.length;
+            const colors = ['#ff6b6b', '#4d96ff', '#6bcf7f', '#ffd93d', '#ff9ff3', '#54a0ff'];
+            
+            champions.forEach((champion, index) => {
+                const startAngle = rotation + (index * segmentAngle);
+                const endAngle = startAngle + segmentAngle;
+                
+                // Draw segment background
+                wheelCtx.beginPath();
+                wheelCtx.moveTo(centerX, centerY);
+                wheelCtx.arc(centerX, centerY, radius, startAngle, endAngle);
+                wheelCtx.closePath();
+                wheelCtx.fillStyle = colors[index % colors.length];
+                wheelCtx.fill();
+                wheelCtx.strokeStyle = '#fff';
+                wheelCtx.lineWidth = 3;
+                wheelCtx.stroke();
+                
+                // Draw champion image
+                wheelCtx.save();
+                wheelCtx.translate(centerX, centerY);
+                wheelCtx.rotate(startAngle + segmentAngle / 2);
+                
+                const img = preloadChampionImage(champion);
+                if (img.complete) {
+                    const imgSize = 50;
+                    const imgX = radius * 0.65 - imgSize / 2;
+                    const imgY = -imgSize / 2;
+                    
+                    // Draw circular clipped image
+                    wheelCtx.save();
+                    wheelCtx.beginPath();
+                    wheelCtx.arc(radius * 0.65, 0, imgSize / 2, 0, 2 * Math.PI);
+                    wheelCtx.closePath();
+                    wheelCtx.clip();
+                    wheelCtx.drawImage(img, imgX, imgY, imgSize, imgSize);
+                    wheelCtx.restore();
+                    
+                    // Draw border around image
+                    wheelCtx.beginPath();
+                    wheelCtx.arc(radius * 0.65, 0, imgSize / 2, 0, 2 * Math.PI);
+                    wheelCtx.strokeStyle = '#fff';
+                    wheelCtx.lineWidth = 2;
+                    wheelCtx.stroke();
+                }
+                
+                // Draw champion name below image
+                wheelCtx.textAlign = 'center';
+                wheelCtx.fillStyle = '#fff';
+                wheelCtx.font = 'bold 12px Arial';
+                wheelCtx.shadowColor = 'rgba(0,0,0,0.8)';
+                wheelCtx.shadowBlur = 4;
+                wheelCtx.fillText(champion.name, radius * 0.65, 35);
+                
+                wheelCtx.restore();
+            });
+            
+            // Draw center circle
+            wheelCtx.beginPath();
+            wheelCtx.arc(centerX, centerY, 50, 0, 2 * Math.PI);
+            const gradient = wheelCtx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 50);
+            gradient.addColorStop(0, '#ffd93d');
+            gradient.addColorStop(1, '#ff6b6b');
+            wheelCtx.fillStyle = gradient;
+            wheelCtx.fill();
+            wheelCtx.strokeStyle = '#fff';
+            wheelCtx.lineWidth = 5;
+            wheelCtx.stroke();
+            
+            // Draw center text
+            wheelCtx.fillStyle = '#fff';
+            wheelCtx.font = 'bold 18px Arial';
+            wheelCtx.textAlign = 'center';
+            wheelCtx.textBaseline = 'middle';
+            wheelCtx.shadowColor = 'rgba(0,0,0,0.5)';
+            wheelCtx.shadowBlur = 3;
+            wheelCtx.fillText('🎰', centerX, centerY - 8);
+            wheelCtx.font = 'bold 12px Arial';
+            wheelCtx.fillText('SPIN', centerX, centerY + 10);
+        }
+
+        // Animate Wheel Spin
+        function animateWheelSpin(champions, finalIndex) {
+            const segmentAngle = (2 * Math.PI) / champions.length;
+            const extraSpins = 5; // عدد اللفات الكاملة
+            const finalAngle = (extraSpins * 2 * Math.PI) + (finalIndex * segmentAngle) + (segmentAngle / 2);
+            
+            const duration = 5000; // 5 ثواني
+            const startTime = Date.now();
+            const startRotation = currentRotation;
+            let lastSegment = -1;
+            
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Easing function (ease-out)
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                
+                currentRotation = startRotation + (finalAngle * easeOut);
+                drawRouletteWheel(champions, currentRotation);
+                
+                // Play tick sound when crossing segments
+                const currentSegment = Math.floor((currentRotation % (2 * Math.PI)) / segmentAngle);
+                if (currentSegment !== lastSegment && progress < 0.95) {
+                    playSpinSound();
+                    lastSegment = currentSegment;
+                }
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isWheelSpinning = false;
+                    // Show result after spin
+                    setTimeout(() => {
+                        const finalChampion = champions[finalIndex];
+                        
+                        // Play win sound
+                        playWinSound();
+                        
+                        showSelectedChampion(finalChampion, false);
+                        showAISuggestions(finalChampion);
+                        showCounters(finalChampion);
+                        document.getElementById('resultSection').classList.add('active');
+                        document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+                        showNotification(`🎉 AI selected ${finalChampion.name} for you!`);
+                        
+                        // Launch confetti celebration
+                        launchConfetti();
+                        
+                        // Reset button
+                        const startBtn = document.getElementById('startBtn');
+                        startBtn.disabled = false;
+                        startBtn.innerHTML = '<i class="fas fa-robot"></i> START AI PICKER';
+                        isSpinning = false;
+                    }, 500);
+                }
+            }
+            
+            animate();
+        }
+
+        // Start roulette spin with wheel
+        function spinRoulette() {
+            if (isSpinning || isWheelSpinning) return;
+            
+            isSpinning = true;
+            isWheelSpinning = true;
+            const startBtn = document.getElementById('startBtn');
+            const resultSection = document.getElementById('resultSection');
+            const rouletteContainer = document.getElementById('rouletteContainer');
+            
+            startBtn.disabled = true;
+            startBtn.innerHTML = '<i class="fas fa-cog fa-spin"></i> 🎰 SPINNING...';
+            resultSection.classList.remove('active');
+            
+            let filteredChampions = champions.filter(champ => {
+                const roleMatch = selectedRole === 'all' || champ.role === selectedRole;
+                const difficultyMatch = selectedDifficulty === 'all' || champ.difficulty == selectedDifficulty;
+                const playstyleMatch = selectedPlaystyle === 'all' || champ.playstyle === selectedPlaystyle;
+                const searchMatch = !searchTerm || champ.name.toLowerCase().includes(searchTerm.toLowerCase());
+                
+                return roleMatch && difficultyMatch && playstyleMatch && searchMatch;
+            });
+            
+            if (filteredChampions.length === 0) {
+                showNotification('❌ No champions available for the selected filters!');
+                isSpinning = false;
+                isWheelSpinning = false;
+                startBtn.disabled = false;
+                startBtn.innerHTML = '<i class="fas fa-robot"></i> START AI PICKER';
+                return;
+            }
+            
+            // Limit champions for wheel (max 12 for visibility)
+            if (filteredChampions.length > 12) {
+                filteredChampions = filteredChampions.slice(0, 12);
+            }
+            
+            // Preload all champion images
+            let imagesLoaded = 0;
+            const totalImages = filteredChampions.length;
+            
+            filteredChampions.forEach(champion => {
+                const img = preloadChampionImage(champion);
+                if (img.complete) {
+                    imagesLoaded++;
+                } else {
+                    img.onload = () => {
+                        imagesLoaded++;
+                        if (imagesLoaded === totalImages) {
+                            startWheelAnimation();
+                        }
+                    };
+                }
+            });
+            
+            // Show wheel
+            rouletteContainer.style.display = 'block';
+            initRouletteWheel(filteredChampions);
+            
+            // Select final champion
+            const finalIndex = Math.floor(Math.random() * filteredChampions.length);
+            
+            function startWheelAnimation() {
+                setTimeout(() => {
+                    animateWheelSpin(filteredChampions, finalIndex);
+                }, 500);
+            }
+            
+            // Start animation if all images already loaded
+            if (imagesLoaded === totalImages) {
+                startWheelAnimation();
+            }
+        }
+
+
+
+        // Confetti Celebration
+        function launchConfetti() {
+            const colors = ['#ff6b6b', '#4d96ff', '#6bcf7f', '#ffd93d', '#ff9ff3', '#54a0ff'];
+            const confettiCount = 100;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 4000);
+                }, i * 30);
+            }
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.getElementById('themeToggle');
+            
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        }
+
+        // Share functionality
+        function shareChampion() {
+            if (!currentChampion) return;
+            
+            const shareText = `Check out ${currentChampion.name} selected by AI League Champion Picker!`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'AI League Champion Picker',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(shareText).then(() => {
+                    showNotification('Champion info copied to clipboard!');
+                });
+            }
+        }
+
+        // Show champion details modal
+        function showChampionDetails() {
+            if (!currentChampion) return;
+            
+            const modal = document.getElementById('championModal');
+            const modalName = document.getElementById('modalChampionName');
+            const modalDetails = document.getElementById('modalChampionDetails');
+            
+            modalName.textContent = currentChampion.name;
+            
+            // Enhanced champion details
+            modalDetails.innerHTML = `
+                <div>
+                    <img src="${currentChampion.image}" alt="${currentChampion.name}" 
+                         style="width: 200px; height: 200px; border-radius: 15px; object-fit: cover;">
+                    <div style="margin-top: 15px;">
+                        <div><strong>Role:</strong> ${getRoleName(currentChampion.role)}</div>
+                        <div><strong>Difficulty:</strong> ${'★'.repeat(currentChampion.difficulty)}${'☆'.repeat(3-currentChampion.difficulty)}</div>
+                        <div><strong>Playstyle:</strong> ${getPlaystyleName(currentChampion.playstyle)}</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: var(--accent); margin-bottom: 10px;">Champion Information</h3>
+                    <p style="margin-bottom: 15px; line-height: 1.5;">${currentChampion.lore || "A powerful champion in the League of Legends."}</p>
+                    
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Abilities</h4>
+                    <ul style="margin-bottom: 15px; padding-left: 20px;">
+                        ${(currentChampion.abilities || ['Q Ability', 'W Ability', 'E Ability', 'R Ultimate']).map(ability => 
+                            `<li>${ability}</li>`
+                        ).join('')}
+                    </ul>
+                    
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Tags</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 15px;">
+                        ${(currentChampion.tags || ['Combat', 'Utility']).map(tag => 
+                            `<span style="background: rgba(255,255,255,0.1); padding: 3px 8px; border-radius: 10px; font-size: 0.8em;">${tag}</span>`
+                        ).join('')}
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <strong>Win Rate:</strong> ${currentChampion.winRate}%
+                        </div>
+                        <div>
+                            <strong>Pick Rate:</strong> ${currentChampion.pickRate}%
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Initialize the page
+            loadTheme();
+
+            // Theme toggle event
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            displayChampions();
+            updateHistoryDisplay();
+            updateFavoritesDisplay();
+            updateStatsBar();
+            
+            // Role button events
+            const roleButtons = document.querySelectorAll('.role-btn');
+            roleButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    roleButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedRole = this.dataset.role;
+                    displayChampions();
+                });
+            });
+            
+            // Difficulty button events
+            const difficultyButtons = document.querySelectorAll('.difficulty-btn');
+            difficultyButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    difficultyButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedDifficulty = this.dataset.difficulty;
+                    displayChampions();
+                });
+            });
+            
+            // Playstyle button events
+            const playstyleButtons = document.querySelectorAll('.playstyle-btn');
+            playstyleButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    playstyleButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedPlaystyle = this.dataset.playstyle;
+                    displayChampions();
+                });
+            });
+
+            // Tier button events
+            const tierButtons = document.querySelectorAll('.tier-btn');
+            tierButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    tierButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedTier = this.dataset.tier;
+                    displayChampions();
+                });
+            });
+            
+            // Start button event
+            document.getElementById('startBtn').addEventListener('click', spinRoulette);
+            
+            // Search functionality
+            let searchTimeout;
+            document.getElementById('searchBox').addEventListener('input', function(e) {
+                // Debounce search input
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    searchTerm = e.target.value;
+                    displayChampions();
+                }, 300); // Wait 300ms after user stops typing
+            });
+
+            // Lazy loading for champion images can be set up here
+            // using Intersection Observer API.
+            
+            // Favorite button
+            document.getElementById('favoriteBtn').addEventListener('click', () => toggleFavorite());
+            
+            // Share button
+            document.getElementById('shareBtn').addEventListener('click', shareChampion);
+            
+            // Details button
+            document.getElementById('detailsBtn').addEventListener('click', showChampionDetails);
+            
+            // Feature buttons
+            document.getElementById('showFavoritesBtn').addEventListener('click', function() {
+                const favoritesSection = document.getElementById('favoritesSection');
+                favoritesSection.style.display = favoritesSection.style.display === 'none' ? 'block' : 'none';
+                if (favoritesSection.style.display === 'block') {
+                    favoritesSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            document.getElementById('showHistoryBtn').addEventListener('click', function() {
+                const historySection = document.getElementById('historySection');
+                historySection.style.display = historySection.style.display === 'none' ? 'block' : 'none';
+                if (historySection.style.display === 'block') {
+                    historySection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            document.getElementById('showCompareBtn').addEventListener('click', function() {
+                const compareSection = document.getElementById('compareSection');
+                compareSection.style.display = compareSection.style.display === 'none' ? 'block' : 'none';
+                if (compareSection.style.display === 'block') {
+                    compareSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            // Clear filters button
+            document.getElementById('clearFiltersBtn').addEventListener('click', function() {
+                selectedRole = 'all';
+                selectedDifficulty = 'all';
+                selectedPlaystyle = 'all';
+                searchTerm = '';
+                
+                document.getElementById('searchBox').value = '';
+                
+                roleButtons.forEach(b => b.classList.remove('active'));
+                document.querySelector('.role-btn[data-role="all"]').classList.add('active');
+                
+                difficultyButtons.forEach(b => b.classList.remove('active'));
+                document.querySelector('.difficulty-btn[data-difficulty="all"]').classList.add('active');
+                
+                playstyleButtons.forEach(b => b.classList.remove('active'));
+                document.querySelector('.playstyle-btn[data-playstyle="all"]').classList.add('active');
+                
+                displayChampions();
+                showNotification('All filters cleared');
+            });
+            
+
+            
+            // Modal close
+            document.getElementById('closeModal').addEventListener('click', function() {
+                document.getElementById('championModal').style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                const modal = document.getElementById('championModal');
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+        // كود جلب بيانات اللاعبين
+        document.getElementById('fetchStatsBtn').addEventListener('click', async function() {
+            const playerName = document.getElementById('playerNameInput').value.trim();
+            const server = document.getElementById('serverSelect').value;
+        
+            if (!playerName) {
+                showNotification('الرجاء إدخال اسم المستخدم', 'error');
+                return;
+            }
+        
+            // عرض مؤشر التحميل
+            document.getElementById('playerStatsLoading').style.display = 'block';
+            document.getElementById('playerStatsResults').style.display = 'none';
+        
+            try {
+                // استدعاء Netlify Function
+                const response = await fetch(`/.netlify/functions/player-stats?name=${encodeURIComponent(playerName)}&server=${server}`);
+                
+                if (!response.ok) {
+                    // Check if the response is JSON before trying to parse it
+                    const contentType = response.headers.get("content-type");
+                    if (contentType && contentType.indexOf("application/json") !== -1) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || `خطأ من الخادم: ${response.status}`);
+                    }
+                    throw new Error(`حدث خطأ غير متوقع في الخادم (Status: ${response.status})`);
+                }
+        
+                const playerData = await response.json();
+        
+                // عرض بيانات اللاعب
+                displayPlayerData(playerData);
+        
+                // إخفاء مؤشر التحميل وعرض النتائج
+                document.getElementById('playerStatsLoading').style.display = 'none';
+                document.getElementById('playerStatsResults').style.display = 'block';
+        
+                showNotification('تم جلب بيانات اللاعب بنجاح!', 'success');
+        
+            } catch (error) {
+                console.error('Error fetching player data:', error);
+                showNotification(error.message, 'error');
+                document.getElementById('playerStatsLoading').style.display = 'none';
+            }
+        });
+
+        // دالة عرض بيانات اللاعب
+        function displayPlayerData(data) {
+            // معلومات اللاعب
+            document.getElementById('playerIcon').src = data.icon;
+            document.getElementById('playerLevel').textContent = `المستوى: ${data.level}`;
+            document.getElementById('playerName').textContent = data.name;
+            document.getElementById('playerRank').textContent = data.rank !== 'Unranked' ? `الرتبة: ${data.rank}` : 'غير مصنف';
+            document.getElementById('playerLP').textContent = data.rank !== 'Unranked' ? `${data.lp} LP` : '--';
+            document.getElementById('playerWins').textContent = data.rank !== 'Unranked' ? data.wins : '--';
+            document.getElementById('playerLosses').textContent = data.rank !== 'Unranked' ? data.losses : '--';
+
+            // الأبطال الأكثر لعبًا
+            const championsGrid = document.getElementById('playerChampionsGrid');
+            championsGrid.innerHTML = '';
+            
+            if (data.champions && data.champions.length > 0) {
+                data.champions.forEach(masteryInfo => {
+                    // ابحث عن بيانات البطل الكاملة باستخدام الـ ID
+                    const championData = Object.values(championsDataById).find(c => c.key == masteryInfo.id);
+                    if (!championData) return; // تخطي إذا لم يتم العثور على البطل
+
+                    const championCard = document.createElement('div');
+                    championCard.className = 'player-champion-card';
+                    championCard.innerHTML = `
+                        <img src="https://ddragon.leagueoflegends.com/cdn/${LATEST_PATCH}/img/champion/${championData.image.full}" alt="${championData.name}">
+                        <div class="player-champion-name">${championData.name}</div>
+                        <div class="player-champion-stats">
+                            <div><i class="fas fa-star"></i> ${masteryInfo.points.toLocaleString()} نقطة</div>
+                            <div>المستوى ${masteryInfo.level}</div>
+                        </div>
+                    `;
+                    championsGrid.appendChild(championCard);
+                });
+            } else {
+                championsGrid.innerHTML = '<p style="color: var(--gray);">لم يتم العثور على بيانات مباريات حديثة.</p>';
+            }
+
+            // التوصيات (يمكنك تحسين هذا الجزء لاحقًا)
+            const recommendationCards = document.getElementById('recommendationCards');
+            recommendationCards.innerHTML = ''; // مسح التوصيات القديمة
+
+            // مثال لتوصية بسيطة
+            const similarChampion = findSimilarChampion(data.champions);
+            if (similarChampion) {
+                const recCard = createRecommendationCard(similarChampion);
+                recommendationCards.appendChild(recCard);
+            } else {
+                recommendationCards.innerHTML = '<p style="color: var(--gray);">لا توجد توصيات متاحة حاليًا.</p>';
+            }
+        }
+
+        // دالة بسيطة لإيجاد بطل مشابه للتوصية
+        function findSimilarChampion(playedChampions) {
+            if (!playedChampions || playedChampions.length === 0) return null;
+            const mostPlayed = playedChampions[0];
+            const mostPlayedData = champions.find(c => c.name === mostPlayed.name);
+            if (!mostPlayedData) return null;
+
+            // ابحث عن بطل من نفس الدور وأسلوب اللعب لم يلعبه اللاعب
+            return champions.find(c => 
+                c.role === mostPlayedData.role &&
+                c.playstyle === mostPlayedData.playstyle &&
+                !playedChampions.some(pc => pc.name === c.name)
+            );
+        }
+
+        // دالة لإنشاء بطاقة توصية
+        function createRecommendationCard(recChampion) {
+            const recCard = document.createElement('div');
+            recCard.className = 'recommendation-card';
+            recCard.innerHTML = `
+                <div class="recommendation-header">
+                    <img src="${recChampion.image}" alt="${recChampion.name}">
+                    <div class="recommendation-title">${recChampion.nameAr || recChampion.name}</div>
+                </div>
+                <div class="recommendation-reason">نقترح عليك هذا البطل لأنه مشابه لأسلوب لعبك.</div>
+                <div class="recommendation-stats">
+                    <div class="recommendation-stat">
+                        <div class="recommendation-stat-value">${recChampion.winRate}%</div>
+                        <div class="recommendation-stat-label">نسبة الفوز</div>
+                    </div>
+                    <div class="recommendation-stat">
+                        <div class="recommendation-stat-value">${recChampion.pickRate}%</div>
+                        <div class="recommendation-stat-label">نسبة الاختيار</div>
+                    </div>
+                </div>
+            `;
+            return recCard;
+        }
+
+        // دالة عرض بيانات اللاعب (القديمة، سيتم استبدالها)
+        function displayPlayerData_OLD(data) {
+            // معلومات اللاعب
+            document.getElementById('playerIcon').src = data.icon;
+            document.getElementById('playerLevel').textContent = `مستوى: ${data.level}`;
+            document.getElementById('playerName').textContent = data.name;
+            document.getElementById('playerRank').textContent = `الرتبة: ${data.rank}`;
+            document.getElementById('playerLP').textContent = `${data.lp} LP`;
+            document.getElementById('playerWins').textContent = data.wins;
+            document.getElementById('playerLosses').textContent = data.losses;
+
+            // الأبطال الأكثر لعبًا
+            const championsGrid = document.getElementById('playerChampionsGrid');
+            championsGrid.innerHTML = '';
+
+            data.champions.forEach(champion => {
+                const championCard = document.createElement('div');
+                championCard.className = 'player-champion-card';
+                championCard.innerHTML = `
+                    <img src="${champion.image}" alt="${champion.name}">
+                    <div class="player-champion-name">${champion.nameAr}</div>
+                    <div class="player-champion-stats">
+                        <div>${champion.games} مباراة</div>
+                        <div>${champion.winRate}% فوز</div>
+                        <div>${champion.kda} KDA</div>
+                    </div>
+                `;
+                championsGrid.appendChild(championCard);
+            });
+        }
+    </script>
+</body>
+</html>    </script>
+</body>
+</html>
